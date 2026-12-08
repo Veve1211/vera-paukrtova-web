@@ -164,6 +164,44 @@ test("the service page is linked, indexable and has its own enquiry form", async
   expect(results.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
 });
 
+test("the service page tells search engines and social networks what it offers", async ({
+  request,
+}) => {
+  // Google reads the raw HTML without running JavaScript, so check the source, not the DOM.
+  const html = await (await request.get(expertWebsitesPath)).text();
+  const head = html.split("</head>")[0];
+  const imageUrl = head.match(/property="og:image" content="([^"]+)"/)?.[1];
+  expect(imageUrl).toBe(`${siteUrl}/og-weby-pro-odborniky-v1.jpg`);
+  expect(head).toContain(`name="twitter:image" content="${imageUrl}"`);
+  expect(head).toContain('name="twitter:card" content="summary_large_image"');
+  const preview = await request.get(new URL(imageUrl!).pathname);
+  expect(preview.ok()).toBe(true);
+  expect(preview.headers()["content-type"]).toContain("image/jpeg");
+
+  const json = head.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
+  const graph = JSON.parse(json!)["@graph"] as Record<string, unknown>[];
+  const service = graph.find((node) => node["@type"] === "Service")!;
+  expect(service.url).toBe(`${siteUrl}${expertWebsitesPath}`);
+  expect(service.provider).toMatchObject({
+    "@id": `${siteUrl}/#person`,
+    name: "Věra Paukrtová",
+    email: links.email,
+  });
+  expect(graph.map((node) => node["@type"])).toEqual(["Service", "WebPage", "BreadcrumbList"]);
+  expect(json).not.toMatch(/\u00a0/);
+});
+
+test("the service page shows the apps and welcomes any other website", async ({ page }) => {
+  const copy = content.expertWebsites;
+  await page.goto(expertWebsitesPath);
+  await expect(page.getByRole("heading", { level: 2, name: copy.approachHeading })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 3, name: "Cvéčko" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 3, name: "Český král" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: copy.otherHeading })).toBeVisible();
+  await page.getByRole("link", { name: copy.otherLink }).click();
+  await expect(page).toHaveURL(/#poptavka$/);
+});
+
 test("the forbidden Lovable preview link is nowhere on the page", async ({ page }) => {
   await expect(page.locator('a[href*="vera-paukrtova-career-canvas.lovable.app"]')).toHaveCount(0);
 });

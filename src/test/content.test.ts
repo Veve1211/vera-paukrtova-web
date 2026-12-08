@@ -41,6 +41,15 @@ describe("site content", () => {
     expect(plain(content.expertWebsites.caseLink)).toBe("Prohlédnout web Jiřího Paukrta");
   });
 
+  it("keeps the service page specific, with no prices or company ID", () => {
+    const copy = content.expertWebsites;
+    expect(copy.searchPhrases.length).toBeGreaterThanOrEqual(3);
+    expect(copy.searchPhrases.every((phrase) => phrase === phrase.toLowerCase())).toBe(true);
+    const all = plain(JSON.stringify(copy));
+    expect(all).not.toMatch(/IČO|Kč|\bcena\b|objedn/i);
+    expect(plain(copy.title)).toContain("odborníky");
+  });
+
   it("does not show a made-up e-mail before the real one is added", () => {
     expect(links.email === null || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(links.email)).toBe(true);
   });
