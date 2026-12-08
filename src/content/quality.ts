@@ -6,9 +6,9 @@
  * When you re-measure, change `measuredAt` / `measuredLabel` and every number at once.
  */
 
-export const measuredAt = "2026-11";
-/** Genitive, as used in the footnote: "Výsledky … z listopadu 2026". */
-export const measuredLabel = "listopadu 2026";
+export const measuredAt = "2026-12";
+/** Genitive, as used in the footnote: "Výsledky … z prosince 2026". */
+export const measuredLabel = "prosince 2026";
 
 /** PageSpeed Insights (Lighthouse) scores 0–100 for one device. */
 export type PageSpeedScores = {
@@ -50,13 +50,13 @@ export const projectsQuality: ProjectQuality[] = [
     url: "https://verapaukrtova.cz/",
     github: "https://github.com/Veve1211/vera-paukrtova-web",
     pageSpeed: {
-      mobile: { performance: 86, ...full },
-      desktop: { performance: 99, ...full },
+      mobile: { performance: 100, ...full },
+      desktop: { performance: 100, ...full },
     },
-    gtmetrix: { performance: 85, structure: 98 },
+    gtmetrix: { performance: 93, structure: 96 },
     securityHeaders: "A+",
     sslLabs: "A+",
-    waveAim: null,
+    waveAim: 9.7,
     practices: [
       "CI v GitHub Actions: audit závislostí, lint, typy, testy, build",
       "Playwright na mobilu, tabletu i počítači + kontrola axe",
@@ -73,13 +73,13 @@ export const projectsQuality: ProjectQuality[] = [
     github: "https://github.com/Veve1211/jiri-paukrt-web",
     pageSpeed: {
       mobile: { performance: 99, ...full },
-      desktop: { performance: 98, ...full },
+      desktop: { performance: 100, ...full },
     },
-    gtmetrix: { performance: 93, structure: 100 },
+    gtmetrix: { performance: 99, structure: 100 },
     securityHeaders: "A+",
-    sslLabs: "A+",
-    sslLabsNote: "na dokončených koncových bodech",
-    waveAim: 9.5,
+    sslLabs: "A",
+    sslLabsNote: "dva servery Vercelu: A+ a A",
+    waveAim: 9.9,
     practices: [
       "CI v GitHub Actions: lint, typy, testy, build",
       "Playwright na mobilu, tabletu i počítači + kontrola axe",
@@ -94,10 +94,10 @@ export const projectsQuality: ProjectQuality[] = [
     url: "https://cvecko.cz",
     github: "https://github.com/Veve1211/cvecko",
     pageSpeed: {
-      mobile: { performance: 94, ...full },
+      mobile: { performance: 100, ...full },
       desktop: { performance: 100, ...full },
     },
-    gtmetrix: { performance: 91, structure: 96 },
+    gtmetrix: { performance: 90, structure: 96 },
     securityHeaders: "A",
     sslLabs: "A",
     waveAim: 9.2,
@@ -116,12 +116,12 @@ export const projectsQuality: ProjectQuality[] = [
     url: "https://cesky-kral.up.railway.app",
     github: "https://github.com/Veve1211/cesky-kral",
     pageSpeed: {
-      mobile: { performance: 98, ...full },
+      mobile: { performance: 100, ...full },
       desktop: { performance: 100, ...full },
     },
     gtmetrix: { performance: 99, structure: 98 },
-    securityHeaders: "A",
-    sslLabs: "A",
+    securityHeaders: "A+",
+    sslLabs: "A+",
     waveAim: 9.6,
     practices: [
       "CI v GitHub Actions u každého PR: lint, typy, testy, build",

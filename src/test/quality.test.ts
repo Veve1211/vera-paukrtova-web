@@ -18,10 +18,10 @@ describe("technical quality results", () => {
     expect(plain(content.quality.footnote)).toContain("laboratorních měření");
   });
 
-  it("averages all 32 PageSpeed scores to 99.19", () => {
+  it("averages all 32 PageSpeed scores to 99.97", () => {
     expect(allPageSpeedScores()).toHaveLength(32);
-    expect(pageSpeedAverage()).toBe(99.19);
-    expect(formatCs(pageSpeedAverage(), 2)).toBe("99,19");
+    expect(pageSpeedAverage()).toBe(99.97);
+    expect(formatCs(pageSpeedAverage(), 2)).toBe("99,97");
   });
 
   it("keeps every score in its valid range", () => {
@@ -42,10 +42,10 @@ describe("technical quality results", () => {
       ]),
     );
     expect(perf).toEqual({
-      portfolio: [86, 99],
-      paukrt: [99, 98],
-      cvecko: [94, 100],
-      "cesky-kral": [98, 100],
+      portfolio: [100, 100],
+      paukrt: [99, 100],
+      cvecko: [100, 100],
+      "cesky-kral": [100, 100],
     });
   });
 
