@@ -105,34 +105,63 @@ const cs = {
     knowsAbout: ["Tvorba webů s\u00a0pomocí AI", "QA", "UAT testování", "Zákaznická zkušenost"],
   },
   expertWebsites: {
-    title: "Tvorba webů na míru pro odborníky | Věra Paukrtová",
+    title: "Tvorba webů na míru pro odborníky a\u00a0konzultanty | Věra Paukrtová",
     heading: "Weby na míru pro odborníky",
     description:
-      "Tvořím weby na míru pro konzultanty, specialisty a další odborníky. Pomůžu vám srozumitelně představit vaši práci, projekty a služby.",
+      "Specializuji se na profesní weby pro konzultanty, specialisty, inženýry a\u00a0další odborníky. Každý web tvořím na míru jednomu člověku a\u00a0jeho práci, ne ze šablony.",
+    /** Short text for the social preview (og:description); the page description stays longer. */
+    shareDescription:
+      "Profesní weby na míru pro konzultanty, specialisty a\u00a0inženýry. Srozumitelně představím vaši práci, projekty a\u00a0služby.",
+    shareImageAlt:
+      "Věra Paukrtová – weby na míru pro odborníky, s\u00a0ukázkou profesního webu Jiřího Paukrta",
+    /** What people type into Google when they need this service; used in the structured data. */
+    searchPhrases: [
+      "tvorba webů na míru",
+      "web pro odborníka",
+      "web pro konzultanta",
+      "web pro specialistu",
+      "web pro inženýra",
+      "profesní web",
+      "osobní portfolio",
+      "webová aplikace na míru",
+    ],
+    serviceType: "Tvorba webů na míru",
+    audience: "Konzultanti, specialisté, inženýři a\u00a0další odborníci",
+    areaServed: "Česko",
     linkLabel: "Tvorba webů na míru",
     back: "Zpět na portfolio",
     contactLink: "Poptat web",
+    approachHeading: "Žádná sériová výroba",
+    approachText:
+      "Nedělám weby ve velkém ani ze šablon. Každému webu se věnuji sama: nejdřív pochopím vaši práci a\u00a0teprve potom navrhnu web, který ji lidem srozumitelně vysvětlí.",
     offerHeading: "Co bude na vašem webu",
     offer: [
       {
-        title: "Odbornost a služby",
-        text: "Ujasníme si, co má návštěvník hned pochopit a se kterými zakázkami se na vás může obrátit.",
+        title: "Odbornost a\u00a0služby",
+        text: "Ujasníme si, co má návštěvník hned pochopit a\u00a0se kterými zakázkami se na vás může obrátit.",
       },
       {
-        title: "Projekty a reference",
-        text: "Vybereme ukázky vaší práce a vysvětlíme, jaké zadání jste řešili a jaká byla vaše role.",
+        title: "Projekty a\u00a0reference",
+        text: "Vybereme ukázky vaší práce a\u00a0vysvětlíme, jaké zadání jste řešili a\u00a0jaká byla vaše role.",
       },
       {
-        title: "Kontakt a spuštění",
-        text: "Připravím způsob, jak vás mohou lidé oslovit. Před spuštěním zkontroluji web na mobilu i počítači.",
+        title: "Kontakt a\u00a0spuštění",
+        text: "Připravím způsob, jak vás mohou lidé oslovit. Před spuštěním zkontroluji web na mobilu, tabletu i\u00a0počítači.",
       },
     ],
     caseHeading: "Profesní web Jiřího Paukrta",
     caseText:
-      "Pro dopravního inženýra jsem navrhla dvojjazyčné portfolio, které propojuje jeho kariéru, odbornost a projekty. Ilustrativní interaktivní mapa ukazuje, s čím pracuje při návrhu silnic a křižovatek.",
+      "Pro dopravního inženýra jsem navrhla dvojjazyčné portfolio, které propojuje jeho kariéru, odbornost a\u00a0projekty. Ilustrativní interaktivní mapa ukazuje, s\u00a0čím pracuje při návrhu silnic a\u00a0křižovatek.",
     caseLink: "Prohlédnout web Jiřího Paukrta",
+    appsHeading: "Umím i\u00a0webové aplikace",
+    appsIntro:
+      "Když web nestačí, navrhnu a\u00a0postavím aplikaci. Tyhle jsem vytvořila s\u00a0pomocí AI a\u00a0sama je otestovala.",
+    otherHeading: "Potřebujete jiný web?",
+    otherText:
+      "Nejste odborník a\u00a0web potřebujete i\u00a0tak? Napište mi, co má umět. Společně zjistíme, jestli vám s\u00a0ním umím pomoct.",
+    otherLink: "Napsat mi",
     contactHeading: "Jaký web potřebujete?",
-    contactIntro: "Napište mi, čemu se věnujete a co má váš web lidem ukázat.",
+    contactIntro: "Napište mi, čemu se věnujete a\u00a0co má váš web lidem ukázat.",
   },
   contactForm: {
     email: "Váš e-mail",
