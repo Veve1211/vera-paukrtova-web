@@ -66,7 +66,14 @@ function FormSubmitForm({ recipient }: { recipient: string }) {
   return (
     <form action={`https://formsubmit.co/${recipient}`} method="post" className={box}>
       <input type="hidden" name="_subject" value={copy.subject} />
-      <input type="text" name="_honey" autoComplete="off" tabIndex={-1} hidden />
+      <input
+        type="text"
+        name="_honey"
+        aria-label="Nevyplňujte"
+        autoComplete="off"
+        tabIndex={-1}
+        hidden
+      />
       <Fields />
       <p className="text-sm text-muted-foreground">{copy.dataUse}</p>
       <button type="submit" className={button}>
@@ -189,7 +196,14 @@ function OwnContactForm({ siteKey }: { siteKey: string }) {
   return (
     <form onSubmit={submit} noValidate={false} className={box}>
       {/* Honeypot: hidden from people, bots fill it. */}
-      <input type="text" name="website" autoComplete="off" tabIndex={-1} hidden />
+      <input
+        type="text"
+        name="website"
+        aria-label="Nevyplňujte"
+        autoComplete="off"
+        tabIndex={-1}
+        hidden
+      />
       <Fields />
       <div ref={widgetEl} className="min-h-[65px]" />
       <p className="text-sm text-muted-foreground">{copy.dataUseOwn}</p>
