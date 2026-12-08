@@ -127,10 +127,10 @@ const cs = {
         text: "Připravím způsob, jak vás mohou lidé oslovit. Před spuštěním zkontroluji web na mobilu i počítači.",
       },
     ],
-    caseHeading: "Profesní web Jiřího Paukerta",
+    caseHeading: "Profesní web Jiřího Paukrta",
     caseText:
       "Pro dopravního inženýra jsem navrhla dvojjazyčné portfolio, které propojuje jeho kariéru, odbornost a projekty. Ilustrativní interaktivní mapa ukazuje, s čím pracuje při návrhu silnic a křižovatek.",
-    caseLink: "Prohlédnout web Jiřího Paukerta",
+    caseLink: "Prohlédnout web Jiřího Paukrta",
     contactHeading: "Jaký web potřebujete?",
     contactIntro: "Napište mi, čemu se věnujete a co má váš web lidem ukázat.",
   },
