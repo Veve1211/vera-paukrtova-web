@@ -91,7 +91,7 @@ const projectMeta = {
     github: null,
   },
   paukrt: {
-    url: "https://paukrt.lovable.app/",
+    url: "https://jiri-paukrt.vercel.app/",
     github: "https://github.com/Veve1211/jiri-paukrt-web",
   },
 } satisfies Record<ProjectId, { url: string | null; github: string | null }>;

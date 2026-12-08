@@ -9,7 +9,7 @@ Body z auditu, které nejdou udělat jen úpravou webu. Po splnění se promítn
 
 ## Doména webu bratra
 
-- [ ] Koupit vlastní doménu pro web, který teď běží na `paukrt.lovable.app`, a napojit ji v Lovable.
+- [ ] Koupit vlastní doménu pro web, který teď běží na `jiri-paukrt.vercel.app` (hlavní verze od 8. 12. 2026), a napojit ji ve Vercelu.
 - [ ] Změnit odkaz v `src/content/site.ts` (`projectMeta.paukrt.url`) a v testech.
 
 ## Kompleto (prototyp, zatím 1 den práce)
