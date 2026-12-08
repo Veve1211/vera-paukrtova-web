@@ -69,7 +69,7 @@ export const projectsQuality: ProjectQuality[] = [
     id: "paukrt",
     name: "Web inženýra",
     kind: "Profesní web dopravního inženýra",
-    url: "https://paukrt.lovable.app/",
+    url: "https://jiri-paukrt.vercel.app/",
     github: "https://github.com/Veve1211/jiri-paukrt-web",
     pageSpeed: {
       mobile: { performance: 99, ...full },
