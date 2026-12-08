@@ -8,3 +8,6 @@ bun.lock
 routeTree.gen.ts
 # Docs are written by hand (AGENTS.md has a block managed by Lovable)
 *.md
+
+# Separate game project with its own tooling
+luminova
