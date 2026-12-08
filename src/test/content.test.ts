@@ -20,7 +20,7 @@ describe("site content", () => {
       "cesky-kral": "https://cesky-kral.up.railway.app",
       kompleto: "https://kompleto.vercel.app/",
       "ciste-recenze": "https://verim-recenze-v-klidu.vercel.app/",
-      paukrt: "https://paukrt.lovable.app/",
+      paukrt: "https://jiri-paukrt.vercel.app/",
     });
   });
 
