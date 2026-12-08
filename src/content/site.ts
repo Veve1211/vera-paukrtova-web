@@ -141,6 +141,20 @@ const cs = {
     subject: "Nová zpráva z webu Věry Paukrtové",
     dataUse:
       "E-mail a zprávu použiji k vyřízení vašeho dotazu. Formulář doručuje služba FormSubmit.",
+    /** Own sending on Vercel (used once the Turnstile site key is set). */
+    dataUseOwn:
+      "E-mail a zprávu použiji k vyřízení vašeho dotazu. Zprávu doručuje služba Resend, před roboty formulář chrání Cloudflare Turnstile.",
+    messageHint: "Napište aspoň pár slov (minimálně 20 znaků).",
+    sending: "Odesílám…",
+    sent: "Děkuji, zpráva je odeslaná. Ozvu se vám co nejdřív.",
+    errors: {
+      email: "Zkontrolujte prosím e-mailovou adresu.",
+      short: "Zpráva je moc krátká. Napište prosím aspoň pár slov.",
+      long: "Zpráva je moc dlouhá. Zkraťte ji prosím.",
+      robot: "Potvrďte prosím, že nejste robot, a zkuste to znovu.",
+      rate: "Odeslali jste několik zpráv za sebou. Zkuste to prosím za chvíli.",
+      send: "Zprávu se nepodařilo odeslat. Napište mi prosím přímo na e-mail",
+    },
   },
   skipLink: "Přeskočit na obsah",
   nav: [

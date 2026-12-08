@@ -34,4 +34,4 @@ use the editor.
 - All site texts, projects, experience, skills and links live in `src/content/site.ts`, in Czech only; components import `content` from there and only render it, so content edits never touch layout code.
 - The site is Czech only: there is no English version and no language switching.
 - Fields not yet known (e-mail, CV PDF, GitHub, periods, years) stay `null` and the UI hides or softens them — never fill them with invented values.
-- The site is a frontend-only single scrolling page; no backend or database by owner's request.
+- The site has no database. Its only server code is the contact endpoint `/api/kontakt` (Vercel, owner's decision 2026-12-08): it checks Cloudflare Turnstile and mails the message through Resend; keys live only in Vercel Environment Variables. Without `VITE_TURNSTILE_SITE_KEY` the form falls back to FormSubmit.

@@ -19,6 +19,7 @@
 - Balíčky přes bun (`bun.lock`); příkazy `bun run dev`, `bun run test`, `bun run build`, `bun run test:e2e` (Playwright: počítač, tablet, mobil + axe)
 - V cloud sandboxu: `PW_CHROMIUM_PATH=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome bun run test:e2e`
 - Hosting Vercel, doména https://verapaukrtova.cz (nasazuje se z `main`)
+- Kontaktní formulář: vlastní odesílání `/api/kontakt` (Resend + Cloudflare Turnstile, `src/lib/contact*.ts`); proměnné na Vercelu `VITE_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`, `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`. Bez nich formulář posílá přes FormSubmit. Postup v `docs/kontaktni-formular.md`.
 - Repo je propojené s Lovable (viz AGENTS.md); obsah webu je v `src/content/site.ts`
 - Naměřené výsledky projektů (PageSpeed, GTmetrix, Security Headers, SSL Labs, WAVE) jsou v `src/content/quality.ts` i s datem měření; při novém měření měň jen tento soubor. Laboratorní skóre nikdy neprezentuj jako data uživatelů, pozici ve vyhledávání ani bezpečnostní audit.
 
