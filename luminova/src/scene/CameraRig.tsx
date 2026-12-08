@@ -6,8 +6,8 @@ import { clamp01, ease } from "./layout";
 import { CENTER_Y, PLANE_Z } from "./world";
 import { debugCamera } from "../debug";
 
-const INTRO_POS = new THREE.Vector3(0.6, 1.25, 15.5);
-const INTRO_LOOK = new THREE.Vector3(-1.5, 7.5, -60);
+const INTRO_POS = new THREE.Vector3(1.5, 7.2, 27);
+const INTRO_LOOK = new THREE.Vector3(-3, 5.5, -70);
 const PLAY_POS = new THREE.Vector3(0, 4.3, 8.5);
 const PLAY_LOOK = new THREE.Vector3(0, CENTER_Y + 0.2, PLANE_Z);
 
@@ -50,8 +50,16 @@ export function CameraRig() {
     smooth.current.lerp(pointer.current, 0.03);
 
     // Intro: slow drift forward over the river
-    const drift = Math.min(t / 40, 1);
-    const introPos = INTRO_POS.clone().add(new THREE.Vector3(Math.sin(t * 0.1) * 0.4 * motion, Math.sin(t * 0.23) * 0.08 * motion, -drift * 3 * motion));
+    // Opening crane: descend and glide toward the valley, then keep drifting
+    const crane = ease.outCubic(Math.min(t / 16, 1)) * motion;
+    const drift = Math.min(t / 90, 1) * motion;
+    const introPos = INTRO_POS.clone().add(
+      new THREE.Vector3(
+        Math.sin(t * 0.08) * 0.6 * motion - crane * 1.2,
+        2.2 - crane * 2.2 + Math.sin(t * 0.21) * 0.1 * motion,
+        5 - crane * 5 - drift * 4,
+      ),
+    );
     const playPos = PLAY_POS.clone();
     if (portrait) playPos.set(0, 4.6, 9.2);
 

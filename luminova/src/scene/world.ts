@@ -11,13 +11,13 @@ export const RIVER_FAR = -230;
 
 /** Centre line of the river of light (shared by CPU geometry and GLSL). */
 export function riverX(z: number) {
-  const far = THREE.MathUtils.smoothstep(z, RIVER_FAR, -120);
-  return (6.0 * Math.sin(z * 0.045 + 0.5) + 2.5 * Math.sin(z * 0.11)) * (1 - far * 0.85) - 2.2;
+  const far = 1 - THREE.MathUtils.smoothstep(z, RIVER_FAR, -120);
+  return (7.5 * Math.sin(z * 0.045 + 0.5) + 2.0 * Math.sin(z * 0.11)) * (1 - far * 0.85) - 2.2;
 }
 export const RIVER_X_GLSL = /* glsl */ `
 float riverX(float z) {
-  float far = smoothstep(${RIVER_FAR.toFixed(1)}, -120.0, z);
-  return (6.0 * sin(z * 0.045 + 0.5) + 2.5 * sin(z * 0.11)) * (1.0 - far * 0.85) - 2.2;
+  float far = 1.0 - smoothstep(${RIVER_FAR.toFixed(1)}, -120.0, z);
+  return (7.5 * sin(z * 0.045 + 0.5) + 2.0 * sin(z * 0.11)) * (1.0 - far * 0.85) - 2.2;
 }
 float riverW(float z) { return mix(4.2, 16.0, smoothstep(-60.0, 14.0, z)); }
 `;

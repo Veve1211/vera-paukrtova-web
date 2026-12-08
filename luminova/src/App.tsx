@@ -11,7 +11,13 @@ export default function App() {
     <main className="app">
       <Experience onReady={() => setReady(true)} />
       <Flash />
-      <div className={`veil ${ready ? "is-lifted" : ""}`} aria-hidden="true" />
+      {/* Genesis: a single spark in the dark ignites and opens the universe */}
+      <div className={`genesis ${ready ? "is-igniting" : ""}`} aria-hidden="true">
+        <div className="genesis__dark" />
+        <span className="genesis__streak" />
+        <span className="genesis__ring" />
+        <span className="genesis__spark" />
+      </div>
       <Intro ready={ready} />
       <Hud />
       <Whisper />

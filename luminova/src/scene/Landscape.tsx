@@ -170,8 +170,8 @@ void main() {
   float across = vAcross; // -1..1
   float flow = uTime * 0.9;
   // currents streaming from the galaxy toward the viewer
-  float c1 = fbm3(vec3(across * 3.0, (z - flow * 6.0) * 0.08, uTime * 0.05));
-  float c2 = fbm3lo(vec3(across * 9.0 + 4.0, (z - flow * 9.0) * 0.25, 1.7));
+  float c1 = fbm3(vec3(across * 4.5, (z - flow * 6.0) * 0.16, uTime * 0.05));
+  float c2 = fbm3lo(vec3(across * 14.0 + 4.0, (z - flow * 9.0) * 0.55, 1.7));
   float streaks = smoothstep(-0.3, 0.55, c1 * 0.75 + c2 * 0.55);
   float filaments = pow(smoothstep(0.35, 0.0, abs(c2 - 0.1)), 3.0);
   float centre = exp(-across * across * 2.2);
@@ -194,11 +194,11 @@ void main() {
   float far = smoothstep(10.0, -200.0, z);
   col += vec3(0.9, 0.7, 1.0) * centre * far * 0.35;
   // glitter: sparkles drifting with the current
-  vec2 g = vec2(across * 60.0, (z - flow * 7.0) * 5.0);
+  vec2 g = vec2(across * 90.0, (z - flow * 7.0) * 7.0);
   vec2 id = floor(g);
   vec2 f = fract(g) - 0.5;
   float h = hash12(id);
-  float sp = step(0.86, h) * exp(-dot(f, f) * 26.0) * (0.5 + 0.5 * sin(uTime * 3.0 + h * 50.0));
+  float sp = step(0.8, h) * exp(-dot(f, f) * 26.0) * (0.5 + 0.5 * sin(uTime * 3.0 + h * 50.0));
   vec3 spc = hash12(id + 2.0) < 0.5 ? gold : hash12(id + 5.0) < 0.5 ? white : pink;
   col += spc * sp * 3.0;
   // brighter toward the horizon (fresnel on the water)

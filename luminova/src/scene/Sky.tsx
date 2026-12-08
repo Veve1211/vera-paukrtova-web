@@ -80,7 +80,7 @@ void main() {
     float turb = fbm3(vec3(uv * 7.0, 1.3));
     float arms2 = pow(0.5 + 0.5 * cos(2.0 * spiral + 1.2 + turb * 1.5), 6.0);
     float disk = exp(-r * 4.5);
-    float bulge = exp(-r * r * 60.0);
+    float bulge = exp(-r * r * 110.0);
     float core = exp(-r * r * 900.0);
     vec3 inner = vec3(0.45, 0.95, 1.0);
     vec3 mid = mix(vec3(1.0, 0.25, 0.65), vec3(1.0, 0.5, 0.25), 0.5 + 0.5 * sin(th * 2.0 + r * 9.0));
@@ -88,9 +88,9 @@ void main() {
     vec3 gcol = mix(inner, mid, smoothstep(0.03, 0.16, r));
     gcol = mix(gcol, outer, smoothstep(0.22, 0.55, r));
     float structure = (arms * 0.85 + arms2 * 0.6) * (0.55 + 0.6 * turb);
-    col += gcol * structure * structure * disk * 2.2;
-    col += vec3(0.6, 0.9, 1.0) * bulge * 1.0;
-    col += vec3(0.85, 1.0, 1.0) * core * 5.0;
+    col += gcol * structure * structure * disk * 1.5;
+    col += vec3(0.5, 0.85, 1.0) * bulge * 0.55;
+    col += vec3(0.85, 1.0, 1.0) * core * 4.0;
     // star clusters strewn along the arms
     vec2 cid = floor(uv * 90.0);
     float cl = step(0.93, hash12(cid)) * arms * disk;

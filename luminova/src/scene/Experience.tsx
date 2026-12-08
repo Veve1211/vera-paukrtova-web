@@ -13,6 +13,7 @@ import { Planet } from "./Planet";
 import { Birth } from "./Birth";
 import { CameraRig } from "./CameraRig";
 import { Portraits } from "./Portraits";
+import { Meteors } from "./Meteors";
 
 function Worlds() {
   const discovered = useGame((s) => s.discovered);
@@ -44,6 +45,7 @@ export function Experience({ onReady }: { onReady: () => void }) {
         <Sky />
         <Landscape />
         <DistantWorlds />
+        <Meteors />
         <FirstLight />
         <Worlds />
         <Birth />
