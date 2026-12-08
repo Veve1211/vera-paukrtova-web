@@ -34,6 +34,13 @@ describe("site content", () => {
     }
   });
 
+  it("spells Jiří Paukrt's surname correctly everywhere", () => {
+    const all = JSON.stringify(content);
+    expect(all).not.toMatch(/Pauker/);
+    expect(plain(content.expertWebsites.caseHeading)).toBe("Profesní web Jiřího Paukrta");
+    expect(plain(content.expertWebsites.caseLink)).toBe("Prohlédnout web Jiřího Paukrta");
+  });
+
   it("does not show a made-up e-mail before the real one is added", () => {
     expect(links.email === null || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(links.email)).toBe(true);
   });
