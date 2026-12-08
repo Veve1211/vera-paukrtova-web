@@ -41,8 +41,8 @@ function Stats() {
   const stats = [
     { value: String(projectsQuality.length), label: q.stats.projects, note: q.stats.projectsNote },
     {
-      // Whole points: the lab score varies by a few points between runs anyway.
-      value: formatCs(pageSpeedAverage(), 0),
+      // Two decimals: rounding to whole points could show 100 while one score is lower.
+      value: formatCs(pageSpeedAverage(), 2),
       label: q.stats.average,
       note: q.stats.averageNote.replace("{count}", String(scores.length)),
     },

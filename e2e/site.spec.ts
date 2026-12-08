@@ -324,8 +324,8 @@ test("the quality section shows the lab results with their date", async ({ page 
   const section = page.locator("#kvalita");
   await section.scrollIntoViewIfNeeded();
   await expect(section.getByRole("heading", { level: 2 })).toBeVisible();
-  await expect(section.getByText("99", { exact: true })).toBeVisible();
-  await expect(section.locator('time[datetime="2026-11"]')).toBeVisible();
+  await expect(section.getByText("99,97", { exact: true })).toBeVisible();
+  await expect(section.locator('time[datetime="2026-12"]')).toBeVisible();
   // Per-project details stay folded until the visitor asks for them.
   await expect(section.getByRole("article").first()).toBeHidden();
   await section.getByText(content.quality.detailsToggle).click();
