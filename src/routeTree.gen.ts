@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CvRouteImport } from './routes/cv'
 import { Route as WebyProOdbornikyRouteImport } from './routes/weby-pro-odborniky'
+import { Route as ApiKontaktRouteImport } from './routes/api/kontakt'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,35 +29,44 @@ const WebyProOdbornikyRoute = WebyProOdbornikyRouteImport.update({
   path: '/weby-pro-odborniky',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiKontaktRoute = ApiKontaktRouteImport.update({
+  id: '/api/kontakt',
+  path: '/api/kontakt',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/cv': typeof CvRoute
   '/weby-pro-odborniky': typeof WebyProOdbornikyRoute
+  '/api/kontakt': typeof ApiKontaktRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/cv': typeof CvRoute
   '/weby-pro-odborniky': typeof WebyProOdbornikyRoute
+  '/api/kontakt': typeof ApiKontaktRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/cv': typeof CvRoute
   '/weby-pro-odborniky': typeof WebyProOdbornikyRoute
+  '/api/kontakt': typeof ApiKontaktRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/cv' | '/weby-pro-odborniky'
+  fullPaths: '/' | '/cv' | '/weby-pro-odborniky' | '/api/kontakt'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/cv' | '/weby-pro-odborniky'
-  id: '__root__' | '/' | '/cv' | '/weby-pro-odborniky'
+  to: '/' | '/cv' | '/weby-pro-odborniky' | '/api/kontakt'
+  id: '__root__' | '/' | '/cv' | '/weby-pro-odborniky' | '/api/kontakt'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CvRoute: typeof CvRoute
   WebyProOdbornikyRoute: typeof WebyProOdbornikyRoute
+  ApiKontaktRoute: typeof ApiKontaktRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -82,6 +92,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WebyProOdbornikyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/kontakt': {
+      id: '/api/kontakt'
+      path: '/api/kontakt'
+      fullPath: '/api/kontakt'
+      preLoaderRoute: typeof ApiKontaktRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -89,6 +106,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CvRoute: CvRoute,
   WebyProOdbornikyRoute: WebyProOdbornikyRoute,
+  ApiKontaktRoute: ApiKontaktRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
